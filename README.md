@@ -37,7 +37,7 @@ También se puede ejecutar directamente desde IntelliJ IDEA abriendo el proyecto
 
 ## Repetición de la kata y variación introducida
 
-La kata se desarrolló de forma incremental sobre la rama `develop` antes de integrarse en `main` en su versión original y se desarrollaron en total tres repeticiones mediante repositorios clonados del original, manteniendo la estructura general pero con ligeras variaciones en la entrada/salida, cambiando el origen de entrada a URL y el destino de salida a fichero respectivamente.
+La kata se desarrolló de forma incremental sobre la rama `develop` antes de integrarse en `main` en su versión original y se desarrollaron en total tres repeticiones mediante commits diferenciados en la rama `main`, manteniendo la estructura general pero con ligeras variaciones en la entrada/salida, cambiando el origen de entrada a URL y el destino de salida a fichero respectivamente.
 
 ## Evidencias de verificación y pruebas realizadas
 

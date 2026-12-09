@@ -1,25 +1,21 @@
 package software.ulpgc.kata2;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
 public class Main {
-    static void main() throws IOException {
-
-        String rawData = "Name\tYear\tDirector\tDuration\n" +
-                "Inception\t2010\tNolan\t148\n" +
-                "Spiderman\t2002\tRaimi\t121\n" +
-                "Interstellar\t2014\tNolan\t169\n" +
-                "Matrix\t1999\tWachowski\t136\n";
-
-        try (InputStream is = new ByteArrayInputStream(rawData.getBytes())) {
+    public static void main(String[] args) throws IOException {
+        try (InputStream is = Main.class.getResourceAsStream("/movies.tsv");
+             OutputStream os = Files.newOutputStream(Path.of("summary.txt"))) {
             List<Movie> movies = toMovies(is);
             Map<String, Long> summary = movies.stream()
                     .collect(Collectors.groupingBy(Movie::director, Collectors.counting()));
-            writeSummary(summary, System.out);
+            writeSummary(summary, os);
         }
     }
 
@@ -45,8 +41,8 @@ public class Main {
                 result.add(toMovie(line));
             }
             return result;
-            }
         }
+    }
 
     private static Movie toMovie(String line) {
         return toMovie(line.split("\t"));
