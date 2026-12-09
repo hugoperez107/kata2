@@ -11,14 +11,12 @@ import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        String url = "https://raw.githubusercontent.com/hugoperez107/kata2/main/src/main/resources/movies.tsv";
-
-        try (InputStream is = URI.create(url).toURL().openStream();
-             OutputStream os = Files.newOutputStream(Path.of("summary.txt"))) {
+        try (InputStream is = Main.class.getResourceAsStream("/movies.tsv")) {
+            if (is == null) throw new FileNotFoundException("No se encontró /movies.tsv en resources");
             List<Movie> movies = toMovies(is);
             Map<String, Long> summary = movies.stream()
                     .collect(Collectors.groupingBy(Movie::director, Collectors.counting()));
-            writeSummary(summary, os);
+            writeSummary(summary, System.out);
         }
     }
 
