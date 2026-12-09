@@ -1,6 +1,7 @@
 package software.ulpgc.kata2;
 
 import java.io.*;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -10,7 +11,9 @@ import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        try (InputStream is = Main.class.getResourceAsStream("/movies.tsv");
+        String url = "https://raw.githubusercontent.com/hugoperez107/kata2/main/src/main/resources/movies.tsv";
+
+        try (InputStream is = URI.create(url).toURL().openStream();
              OutputStream os = Files.newOutputStream(Path.of("summary.txt"))) {
             List<Movie> movies = toMovies(is);
             Map<String, Long> summary = movies.stream()
